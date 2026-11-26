@@ -1,0 +1,6 @@
+# Register the Trae provider routes without changing the profile's current
+# default model. The plugin reuses the Trae desktop app's sign-in; no separate
+# OAuth flow is started and no token is copied out of the app.
+- insert:
+    - id: llm-trae
+      name: dsh-trae-bridge

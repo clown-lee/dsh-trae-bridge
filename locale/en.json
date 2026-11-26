@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Trae Bridge",
+    "description": "Brings the Trae desktop app's built-in models into the model picker: it reuses the app's own sign-in, so enabling the plugin makes a \"Trae CN\" group appear. The model list comes from Trae's own cache and includes DeepSeek-V4.1-Flash, GLM-5.4, Kimi-K3.1-Pro and the rest. The five base models use the chat channel and work directly; the others use the agent channel and need the account's agent-run quota. That endpoint has no native tool calling, so tool use is emulated with a text protocol and long multi-step tasks are less reliable than on models with native tool support."
+  }
+}

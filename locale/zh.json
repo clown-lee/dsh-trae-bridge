@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Trae Bridge",
+    "description": "把 Trae 桌面端自带的模型接进模型选择器：复用 App 自己的登录态，装完启用即出现「Trae CN」分组，模型清单取自 Trae 自己的缓存，包含 DeepSeek-V4.1-Flash、GLM-5.4、Kimi-K3.1-Pro 等全部模型。基础 5 个模型走 chat 通道随时可用；其余模型走 agent 通道，需要 Trae 账号的 agent 运行配额。该接口没有原生工具调用能力，工具调用由插件用文本协议模拟，复杂多步任务的表现不如原生支持工具调用的模型稳定。"
+  }
+}
