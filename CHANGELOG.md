@@ -2,6 +2,16 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.2.0] — 2026-11-26
+
+### 新增
+
+- **每日签到**：启动 5 秒后自动查一次 Trae 的签到状态，未签就领；之后每个北京日 0 点后自动重跑，不需要用户记得点。
+- `lib/checkin.js`：`POST /trae/api/v2/ug/checkin_credits/status` 与 `/claim`，独立 origin `https://api.trae.cn`（聊天用的 `trae-api-cn.mchost.guru` 上同路径是 404）。
+- 服务端 `9074`（「当前参与用户太多」）按活动限流处理：当天最多自动重试 3 次、每次间隔 20 分钟，不当作失败刷日志。
+- 新路由 `GET /plugins/dsh-trae-bridge/checkin`（`?force=1` 忽略本地「今天已签」的记录）。
+- 配置项 `autoCheckin`（默认开）。
+
 ## [0.1.0] — 2026-11-25
 
 首个版本。

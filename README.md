@@ -82,6 +82,17 @@ dsh plugin --profile desktop add /path/to/dsh-trae-bridge
 | `intlUserDataDir` | 空 | 国际版 userData 目录，留空用 `%APPDATA%\Trae` |
 | `refreshCatalogOnStart` | `true` | 启动时拉一次模型清单（失败则退回内置快照） |
 
+## 每日签到
+
+Trae 每天能领一次签到积分（当前是 100 credits）。插件在启动 5 秒后自动查一次状态，没签就领；之后每个北京日 0 点后自动重跑，不需要你记得点。
+
+- 手动触发：`GET /plugins/dsh-trae-bridge/checkin`（加 `?force=1` 忽略「今天已签」的本地记录，重新问一遍服务端）
+- 状态里能看：`checkin.checkedIn`（今天签过没）、`checkin.credits`、`checkin.claimed`（这次是不是刚领的）、`checkin.message`
+- 关掉：配置项 `autoCheckin: false`
+- 服务端忙（返回 `9074`「当前参与用户太多」）时按活动限流处理：当天最多再试 3 次，间隔 20 分钟，不报错也不刷日志
+
+签到接口在 `api.trae.cn` 上，和聊天用的 `trae-api-cn.mchost.guru` 不是同一个 origin，所以插件单独维护了它。
+
 ## 状态接口
 
 两个只读路由，只接受本机回环请求，不需要令牌：
