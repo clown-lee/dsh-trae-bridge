@@ -2,6 +2,18 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.2.1] — 2026-11-27
+
+### 修复
+
+- 签到请求体改成官方客户端的样子：`{"req_source": N}`（IDE 发 1、SOLO 发 2），不再是空对象。客户端 `mb()` 里写死了 `data: i==="POST" ? {req_source:u} : void 0`，我们照抄。
+- 9074（「当前参与用户太多」）不再「试 3 次就放弃」：改为 10/10/20/20 分钟、之后 30–45 分钟退避，一天最多 20 次。客户端是用户手点一次、撞不上就等明天；插件既然替他点，就该把整天的窗口都试到。
+- 领取时先按 `req_source=1` 发，被 9074 挡回再按 `req_source=2` 试一次，覆盖 IDE 与 SOLO 两种来源。
+
+### 实测
+
+- 2026-11-27：在 Trae 客户端手点签到成功（`checked_in` 由 false 变 true），插件随后用同一批头与同一个 token 请求 `claim` 返回 `{"code":0,"message":"success"}` —— 说明协议、凭据、body 都对；此前连续返回 9074 是活动名额/风控，不是参数问题。
+
 ## [0.2.0] — 2026-11-26
 
 ### 新增
