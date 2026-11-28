@@ -2,6 +2,19 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.2.2] — 2026-11-28
+
+### 修复
+
+- **签到 9074 的真正原因**：`x-device-id` 一直用的是 `machineid`（安装标识的十六进制串），而签到接口只认设备注册服务写入的 `guaranteedDeviceId`（纯数字）。服务端把错配的设备身份当作未注册设备，于是每次都回 `9074`「当前参与用户太多」—— 看起来像名额风控，实际是设备校验没通过。
+- `lib/credential.js`：`readTraeCredential()` 的返回值新增 `deviceId`，取自 `storage.json` 的键名 `iCubeAuthInfo://icube-dc:<digits>`。
+- `lib/checkin.js`：请求头照抄客户端 `_requestCheckinCredits` —— 只要 `Content-Type`、`Authorization: Cloud-IDE-JWT <token>`、`x-device-id`、`x-app-version`；不再复用聊天通道那套 `x-app-id` / `x-machine-id` / `x-uid`。新增 `TRAE_APP_VERSION` 常量（当前 `3.4.24`）。
+- `lib/index.js`：签到调用改为传 `deviceId`，`machineId` 只作兜底。
+
+### 实测
+
+- 2026-11-28 15:2x：换成真实 `x-device-id` 后**第一次请求就成功** —— `claim` 返回 `{"code":0,"message":"success"}`，随后 `status` 的 `checked_in` 与 `did_checked_in` 双双变成 `true`。同一份 token 用旧头（machineid）在此前 2.5 小时内连续 60 次全部 9074。
+
 ## [0.2.1] — 2026-11-27
 
 ### 修复

@@ -2,7 +2,7 @@
   "name": "dsh-trae-bridge",
   "displayName": "DSH Trae Bridge",
   "description": "把 Trae 桌面端自带的模型接进 DeepSeek Harness — bring the Trae IDE's built-in models into DeepSeek Harness with zero configuration.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "clown-lee",
   "keywords": [
     "dsh",

@@ -91,7 +91,9 @@ Trae 每天能领一次签到积分（当前是 100 credits）。插件在启动
 - 关掉：配置项 `autoCheckin: false`
 - 服务端忙（返回 `9074`「当前参与用户太多」）时按活动限流处理：前两次隔 10 分钟、随后 20 分钟、再往后 30–45 分钟，一天最多试 20 次，不报错也不刷日志。刚过 0 点那阵最容易放行，所以前面密、后面疏
 
-签到接口在 `api.trae.cn` 上，和聊天用的 `trae-api-cn.mchost.guru` 不是同一个 origin，所以插件单独维护了它。
+> **关于 `9074`**：这个码看起来像名额风控，但实测早先的版本一直撞它、客户端却一点就过。真因是请求头里的 `x-device-id` 用了 `machineid`（安装标识的十六进制串），而签到接口只认设备注册服务给的 `guaranteedDeviceId`（纯数字，如 `1026302000020282`）。换成正确的设备 ID 后**首次请求即成功**。这个 ID 存在 `storage.json` 的键名 `iCubeAuthInfo://icube-dc:<digits>` 里。0.2.2 起插件自动读取它。
+
+签到接口在 `api.trae.cn` 上，和聊天用的 `trae-api-cn.mchost.guru` 不是同一个 origin，所以插件单独维护了它；它也不吃聊天那套 `x-app-id` / `x-machine-id` 头，只要 `Authorization` + `Content-Type` + `x-device-id` + `x-app-version`。
 
 ## 状态接口
 
